@@ -49,22 +49,6 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
 .btn-s:disabled{opacity:.4;cursor:not-allowed}
 .resume{background:rgba(184,134,11,.1);border:1px solid var(--yellow);color:#7a5a00;border-radius:12px;padding:14px 16px;font-size:13px;text-align:left;margin-bottom:18px;display:none}
 
-.chkgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;text-align:left;margin:20px 0}
-.vwrap{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:4/3}
-.vwrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.calib-dot{display:none;position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 6px rgba(233,51,111,.3);animation:pulse 1s infinite}
-.vmsg{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:8px 12px;text-align:center}
-.clist{list-style:none;display:flex;flex-direction:column;gap:8px}
-.clist li{display:flex;gap:10px;align-items:center;font-size:13px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-.ci{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--border);color:var(--text2)}
-.ci.ok{background:var(--green);color:#fff}
-.ci.bad{background:var(--red);color:#fff}
-.ci.wait{background:var(--yellow);color:#fff}
-.meter{height:6px;background:var(--border);border-radius:100px;overflow:hidden;margin-top:4px}
-.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .15s}
-.cerr{color:var(--red);font-size:13px;margin-bottom:12px;min-height:18px}
-.cbtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-
 /* ===== EXAM ===== */
 #se{flex-direction:column;min-height:100vh;padding-bottom:40px}
 .ehdr{position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.07);gap:10px}
@@ -106,14 +90,6 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
 .qdot.ans{background:rgba(34,210,110,.12);border-color:var(--green);color:var(--green)}
 .qdot.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 
-/* proctor cam */
-#pcam{display:none;position:fixed;right:14px;bottom:14px;width:190px;z-index:900;background:#111;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.25);border:3px solid var(--green)}
-#pcam.warn{border-color:var(--yellow)}
-#pcam.bad{border-color:var(--red)}
-#pcam video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1)}
-#pstat{font-size:11px;font-weight:700;color:#fff;padding:5px 9px;display:flex;align-items:center;gap:6px}
-#pstat i{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:pulse 1.2s infinite;flex-shrink:0}
-
 /* lock overlay */
 #lock{display:none;position:fixed;inset:0;z-index:2000;background:rgba(20,10,20,.82);backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:20px}
 #lock.on{display:flex}
@@ -152,8 +128,6 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
 .isub{font-size:12px;color:var(--text2)}
 .vlog{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
 .vrow{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px}
-.vrow img{width:96px;height:72px;object-fit:cover;border-radius:6px;transform:scaleX(-1);flex-shrink:0;background:#222}
-.vrow .noimg{width:96px;height:72px;border-radius:6px;background:var(--border);flex-shrink:0}
 .vt{font-size:11px;color:var(--text2);font-variant-numeric:tabular-nums}
 .vl{font-size:13px;font-weight:600}
 .sev-major{color:var(--red)}
@@ -192,10 +166,8 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
   .snum{font-size:20px}
   .bbadges .bb:not(.strk){display:none}
   .qtext{font-size:16px}
-  .chkgrid{grid-template-columns:1fr}
   .bgrid{grid-template-columns:1fr 1fr}
   .sname{min-width:110px;font-size:11px}
-  #pcam{width:120px}
 }
 </style>
 </head>
@@ -221,8 +193,6 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
   </div>
 </div>
 
-<div id="pcam"><video id="pvid" autoplay muted playsinline></video><div id="pstat"><i></i><span id="pstxt">Monitoring</span></div></div>
-
 <!-- WELCOME -->
 <div id="sw" class="scr center on">
   <div class="wcard">
@@ -231,54 +201,26 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
     </div>
     <div><span class="abadge">Digital Marketing Exam</span><span class="pbadge">● Proctored</span></div>
     <h1>Digital Marketing<br>Proficiency Test</h1>
-    <p class="wsub">Late-comer session · same syllabus, new questions · <span class="camonly">camera </span>monitored</p>
+    <p class="wsub">Late-comer session · same syllabus, new questions · monitored</p>
     <div class="srow">
       <div class="sbox"><div class="snum">50</div><div class="slbl">Questions</div></div>
       <div class="sbox"><div class="snum">60</div><div class="slbl">Minutes</div></div>
       <div class="sbox"><div class="snum">5</div><div class="slbl">Sections</div></div>
     </div>
     <ul class="rlist">
-      <li class="camonly">Your <b>camera and microphone</b> stay on for the whole exam</li>
-      <li class="camonly">AI monitoring checks for <b>no face, extra faces, and looking away</b> from the screen</li>
       <li>The exam runs in <b>fullscreen</b>. Leaving fullscreen is recorded</li>
       <li><b>Tab or window switches</b>, copy/paste and shortcuts are blocked and recorded</li>
-      <li class="camonly">Talking or noise around you is recorded</li>
       <li><b id="strikeRule">5</b> major violations and the exam <b>submits automatically</b></li>
       <li>Refreshing the page does not reset the timer and is recorded</li>
-      <li class="camonly">Sit in a well-lit room, alone, facing the screen</li>
-      <li class="nocam">Stay on this page until you submit. <b>Every action is logged</b> in your report</li>
+      <li>Stay on this page until you submit. <b>Every action is logged</b> in your report</li>
     </ul>
     <div class="resume" id="resumeBox"></div>
     <div class="ninput">
       <label for="sname">Your Full Name</label>
       <input type="text" id="sname" placeholder="Enter your name..." autocomplete="off">
     </div>
-    <label class="agree"><input type="checkbox" id="agree"> <span class="camonly">I agree to be monitored by camera and microphone during this exam. Video is analysed on this device only. No video or audio is uploaded.</span><span class="nocam">I agree to the exam rules and understand that tab switches, leaving fullscreen and shortcuts are recorded.</span></label>
-    <button class="btn-p" id="btnToCheck" onclick="toCheck()">Continue to System Check →</button>
-  </div>
-</div>
-
-<!-- SYSTEM CHECK -->
-<div id="sc" class="scr center">
-  <div class="wcard" style="max-width:820px">
-    <h2>System check</h2>
-    <p class="wsub" style="margin-bottom:0">All checks must pass before the exam can start.</p>
-    <div class="chkgrid">
-      <div class="vwrap"><video id="cvid" autoplay muted playsinline></video><div class="calib-dot" id="cdot"></div><div class="vmsg" id="vmsg">Camera is off</div></div>
-      <ul class="clist">
-        <li><span class="ci" id="c-cam">1</span><div>Camera</div></li>
-        <li><span class="ci" id="c-mic">2</span><div style="flex:1">Microphone<div class="meter"><i id="micbar"></i></div></div></li>
-        <li><span class="ci" id="c-ai">3</span><div>AI face monitor</div></li>
-        <li><span class="ci" id="c-face">4</span><div>Exactly one face visible</div></li>
-        <li><span class="ci" id="c-cal">5</span><div>Calibration: look at the pink dot</div></li>
-      </ul>
-    </div>
-    <div class="cerr" id="cerr"></div>
-    <div class="cbtns">
-      <button class="btn-s" id="btnCam" onclick="enableDevices()">Allow camera &amp; microphone</button>
-      <button class="btn-s" id="btnCal" onclick="calibrate()" disabled>Calibrate (3 sec)</button>
-    </div>
-    <button class="btn-p" id="btnStart" onclick="beginExam()" disabled>Start Exam in Fullscreen →</button>
+    <label class="agree"><input type="checkbox" id="agree"> I agree to the exam rules and understand that tab switches, leaving fullscreen and shortcuts are recorded.</label>
+    <button class="btn-p" id="btnToCheck" onclick="toCheck()">Start Exam in Fullscreen →</button>
   </div>
 </div>
 
@@ -374,19 +316,13 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
 <script>
 /* ================= CONFIG ================= */
 const EXAM_LABEL='Late Comers (Proctored)';
-const USE_CAMERA=false;        // false = no camera/mic: keep tab, fullscreen, shortcut and reload monitoring only
 const DURATION=3600;            // seconds
 const MAX_STRIKES=5;            // major violations before auto-submit
 const SHEETS_URL='https://script.google.com/macros/s/AKfycbw6PRn3MmgYXCIME1dM690sLVKxxTk4Hmfbkd96KQexVszX3KnsD313Dx7PQn0Yx1SO/exec';   // separate Google Sheet for the late exam (see apps-script.gs)
 const STORE='tf_late_exam_v1';
-const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-const MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
-// deviation from calibrated baseline that counts as "looking away", and how long it must last
-const T={yaw:.17,pitchDown:.11,pitchUp:.13,gazeH:.42,gazeDown:.40,gazeUp:.45,awayMs:2500,nofaceMs:3000,multiMs:1500,noiseMs:1500};
 // integrity score penalties per event
-const W={tab:10,fs:8,multi:15,noface:5,away:3,noise:3,keys:2,cam:15,reload:10};
-const CAM_KEYS=['away','noface','multi','noise','cam'];
-const LBL={tab:'Tab / window switches',fs:'Fullscreen exits',away:'Looked away',noface:'No face visible',multi:'Multiple faces',noise:'Voice / noise',keys:'Blocked shortcuts',cam:'Camera lost',reload:'Page reloads'};
+const W={tab:10,fs:8,keys:2,reload:10};
+const LBL={tab:'Tab / window switches',fs:'Fullscreen exits',keys:'Blocked shortcuts',reload:'Page reloads'};
 
 /* ================= QUESTIONS (same syllabus, new set) ================= */
 const QS=[
@@ -451,11 +387,8 @@ const EXP=["A marketing strategy is the overall plan: who you target, what you o
 const N=QS.length,L=['A','B','C','D'];
 const $=id=>document.getElementById(id);
 let S=null;                 // persisted exam state
-let imgs={};                // log index -> snapshot (memory only)
-let phase='welcome';        // welcome | check | calib | exam | done
-let stream=null,fl=null,aiReady=false,analyser=null,audioCtx=null,monIv=null,timerIv=null;
-let base=null,calibBuf=[],ambient=.01,micSamples=[];
-let cQ=0,qStartT=0,away=false,C={},locks={};
+let phase='welcome';        // welcome | exam | done
+let timerIv=null,cQ=0,qStartT=0,away=false,locks={};
 
 function newCounts(){const o={};Object.keys(W).forEach(k=>o[k]=0);return o}
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
@@ -465,8 +398,6 @@ function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padS
 function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
 
 /* ================= WELCOME ================= */
-document.querySelectorAll(USE_CAMERA?'.nocam':'.camonly').forEach(e=>e.style.display='none');
-if(!USE_CAMERA)$('btnToCheck').textContent='Start Exam in Fullscreen →';
 $('strikeRule').textContent=MAX_STRIKES;$('strkMax').textContent=MAX_STRIKES;
 (function checkResume(){
   let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){}
@@ -475,9 +406,9 @@ $('strikeRule').textContent=MAX_STRIKES;$('strkMax').textContent=MAX_STRIKES;
     $('sname').value=S.name;$('sname').disabled=true;
     const box=$('resumeBox');box.style.display='block';
     box.textContent=Date.now()<S.deadline
-      ?`Your exam was interrupted. The timer kept running (${fmt((S.deadline-Date.now())/1000)} left). Reloading is recorded as a violation.`+(USE_CAMERA?' Pass the system check again to continue.':'')
+      ?`Your exam was interrupted. The timer kept running (${fmt((S.deadline-Date.now())/1000)} left). Reloading is recorded as a violation.`
       :`Your exam was interrupted and the time is over. Continue to submit your saved answers.`;
-    $('btnToCheck').textContent=Date.now()<S.deadline?(USE_CAMERA?'Resume: System Check →':'Resume Exam →'):'Submit Saved Answers →';
+    $('btnToCheck').textContent=Date.now()<S.deadline?'Resume Exam →':'Submit Saved Answers →';
   }
 })();
 
@@ -485,160 +416,19 @@ function toCheck(){
   if(S&&!S.submitted&&Date.now()>=S.deadline){finishFromSaved();return}
   const inp=$('sname'),nm=inp.value.trim();
   if(!nm){inp.style.borderColor='var(--red)';inp.placeholder='Please enter your name!';inp.focus();return}
-  if(!$('agree').checked){showAlert(USE_CAMERA?'Please agree to camera and microphone monitoring to continue.':'Please agree to the exam rules to continue.');return}
+  if(!$('agree').checked){showAlert('Please agree to the exam rules to continue.');return}
   if(!S||S.submitted)S={name:nm,fresh:true};
-  if(!USE_CAMERA){beginExam();return}
-  phase='check';show('sc');
-  if(!window.isSecureContext)setErr('This page must be opened over https:// for the camera to work.');
-  loadModel();
+  beginExam();
 }
 function finishFromSaved(){
   phase='exam';S.counts=S.counts||newCounts();
   submitExam(false);
 }
 
-/* ================= SYSTEM CHECK ================= */
-function setCI(id,st,txt){const e=$(id);e.className='ci '+(st||'');e.textContent=txt||(st==='ok'?'✓':st==='bad'?'✕':'…')}
-function setErr(m){$('cerr').textContent=m||''}
-async function loadModel(){
-  if(aiReady||loadModel.busy)return;loadModel.busy=true;
-  setCI('c-ai','wait');
-  try{
-    const v=await import(MP+'/vision_bundle.mjs');
-    const fs=await v.FilesetResolver.forVisionTasks(MP+'/wasm');
-    const opts={baseOptions:{modelAssetPath:MODEL,delegate:'GPU'},runningMode:'VIDEO',numFaces:3,outputFaceBlendshapes:true};
-    try{fl=await v.FaceLandmarker.createFromOptions(fs,opts)}
-    catch(e){opts.baseOptions.delegate='CPU';fl=await v.FaceLandmarker.createFromOptions(fs,opts)}
-    aiReady=true;setCI('c-ai','ok');
-  }catch(e){
-    console.error(e);setCI('c-ai','bad');
-    setErr('Could not load the AI face monitor. Check your internet connection and reload the page.');
-  }
-  loadModel.busy=false;refreshChecks();
-}
-async function enableDevices(){
-  setErr('');
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:{echoCancellation:false,noiseSuppression:false}});
-  }catch(e){
-    setCI('c-cam','bad');setCI('c-mic','bad');
-    setErr('Camera/microphone access was blocked. Allow both in your browser\'s address bar, then click the button again.');return;
-  }
-  const vt=stream.getVideoTracks()[0],at=stream.getAudioTracks()[0];
-  setCI('c-cam',vt?'ok':'bad');setCI('c-mic',at?'ok':'bad');
-  if(!vt||!at){setErr('Both a camera and a microphone are required.');return}
-  $('cvid').srcObject=stream;$('pvid').srcObject=stream;
-  vt.onended=()=>camLost();
-  try{
-    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    const src=audioCtx.createMediaStreamSource(stream);
-    analyser=audioCtx.createAnalyser();analyser.fftSize=1024;src.connect(analyser);
-    await audioCtx.resume();
-  }catch(e){console.warn(e)}
-  $('btnCam').disabled=true;$('btnCam').textContent='Camera & microphone on';
-  if(!monIv)monIv=setInterval(tick,200);
-}
-function rms(){
-  if(!analyser)return 0;
-  const a=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(a);
-  let s=0;for(const x of a)s+=x*x;return Math.sqrt(s/a.length);
-}
-function calibrate(){
-  if(phase!=='check')return;
-  phase='calib';calibBuf=[];micSamples=[];
-  $('cdot').style.display='block';$('btnCal').disabled=true;setCI('c-cal','wait');
-  $('vmsg').textContent='Keep your head still and look at the pink dot…';
-  setTimeout(()=>{
-    $('cdot').style.display='none';phase='check';
-    const good=calibBuf.filter(s=>s.n===1);
-    if(good.length<8){setCI('c-cal','bad');setErr('Calibration failed: keep exactly one face clearly visible, then try again.');$('btnCal').disabled=false;return}
-    const med=k=>{const v=good.map(s=>s[k]).sort((a,b)=>a-b);return v[Math.floor(v.length/2)]};
-    base={yaw:med('yaw'),pitch:med('pitch'),h:med('h'),v:med('v')};
-    const m=[...micSamples].sort((a,b)=>a-b);ambient=m.length?m[Math.floor(m.length/2)]:.01;
-    setCI('c-cal','ok');setErr('');refreshChecks();
-  },3000);
-}
-function refreshChecks(){
-  const camOk=stream&&stream.getVideoTracks()[0]&&stream.getVideoTracks()[0].readyState==='live';
-  const faceOk=$('c-face').classList.contains('ok');
-  $('btnCal').disabled=!(camOk&&aiReady&&faceOk)||phase==='calib';
-  $('btnStart').disabled=!(camOk&&aiReady&&base);
-}
-
-/* ================= FACE / GAZE ANALYSIS ================= */
-function analyze(){
-  const v=$('pvid');
-  if(!fl||!v||v.readyState<2)return null;
-  let r;try{r=fl.detectForVideo(v,performance.now())}catch(e){return null}
-  const st={n:r.faceLandmarks.length};
-  if(st.n>=1){
-    const lm=r.faceLandmarks[0],P=i=>lm[i];
-    const l=P(234),rt=P(454),nose=P(1),top=P(10),chin=P(152);
-    st.yaw=(nose.x-(l.x+rt.x)/2)/Math.max(.01,Math.abs(rt.x-l.x));
-    st.pitch=(nose.y-(top.y+chin.y)/2)/Math.max(.01,Math.abs(chin.y-top.y));
-    const b={};((r.faceBlendshapes&&r.faceBlendshapes[0]&&r.faceBlendshapes[0].categories)||[]).forEach(c=>b[c.categoryName]=c.score);
-    const g=k=>b[k]||0;
-    st.h=(g('eyeLookOutLeft')+g('eyeLookInRight')-g('eyeLookInLeft')-g('eyeLookOutRight'))/2;
-    st.v=(g('eyeLookUpLeft')+g('eyeLookUpRight')-g('eyeLookDownLeft')-g('eyeLookDownRight'))/2;
-  }
-  return st;
-}
-function awayDir(s){
-  if(!base||s.n!==1)return null;
-  const dy=s.yaw-base.yaw,dp=s.pitch-base.pitch,dh=s.h-base.h,dv=s.v-base.v;
-  if(Math.abs(dy)>T.yaw||Math.abs(dh)>T.gazeH)return 'sideways';
-  if(dp>T.pitchDown||dv<-T.gazeDown)return 'down';
-  if(dp<-T.pitchUp||dv>T.gazeUp)return 'up';
-  return null;
-}
-function tick(){
-  const lvl=rms();
-  if(phase==='check'||phase==='calib'){
-    $('micbar').style.width=Math.min(100,lvl*600)+'%';
-    if(phase==='calib')micSamples.push(lvl);
-  }
-  const s=analyze();if(!s)return;
-  if(phase==='check'||phase==='calib'){
-    if(phase==='calib')calibBuf.push(s);
-    const ok=s.n===1;setCI('c-face',ok?'ok':'bad');
-    if(phase==='check')$('vmsg').textContent=s.n===0?'No face detected: move into the frame':s.n>1?'More than one face detected':'Face detected ✓';
-    refreshChecks();return;
-  }
-  if(phase!=='exam')return;
-  const vt=stream&&stream.getVideoTracks()[0];
-  if(!vt||vt.readyState!=='live'){camLost();return}
-  const dir=awayDir(s);
-  cond('noface',s.n===0,T.nofaceMs,'No face visible in camera','minor');
-  cond('multi',s.n>1,T.multiMs,'Multiple faces detected','major');
-  cond('away',!!dir,T.awayMs,'Looked away from the screen ('+(dir||'')+')','minor');
-  const loud=lvl>Math.max(ambient*3.5,.035);
-  cond('noise',loud,T.noiseMs,'Voice or noise detected','minor');
-  // live status chip
-  const pc=$('pcam'),tx=$('pstxt');
-  if(s.n===0){pc.className='bad';tx.textContent='No face'}
-  else if(s.n>1){pc.className='bad';tx.textContent='Multiple faces'}
-  else if(dir){pc.className='warn';tx.textContent='Look at the screen'}
-  else if(loud){pc.className='warn';tx.textContent='Noise detected'}
-  else{pc.className='';tx.textContent='Monitoring'}
-}
-// condition must hold for `hold` ms to log one event; resets after 800ms of normal
-function cond(k,on,hold,label,sev){
-  const c=C[k]||(C[k]={since:0,logged:false,off:0}),t=Date.now();
-  if(on){c.off=0;if(!c.since)c.since=t;if(!c.logged&&t-c.since>=hold){c.logged=true;violation(k,label,sev)}}
-  else if(c.since){if(!c.off)c.off=t;if(t-c.off>800){c.since=0;c.logged=false;c.off=0}}
-}
-function snap(){
-  try{
-    const v=$('pvid');if(!v||v.readyState<2)return null;
-    const cv=document.createElement('canvas');cv.width=192;cv.height=144;
-    cv.getContext('2d').drawImage(v,0,0,192,144);return cv.toDataURL('image/jpeg',.6);
-  }catch(e){return null}
-}
 function violation(type,label,sev){
   if(phase!=='exam'||!S)return;
   S.counts[type]=(S.counts[type]||0)+1;
   S.log.push({t:Math.round((Date.now()-S.start)/1000),type,label,sev});
-  const im=snap();if(im)imgs[S.log.length-1]=im;
   if(sev==='major'){S.strikes++;$('strkCnt').textContent=S.strikes}
   showAlert('⚠ '+label+(sev==='major'?` — warning ${S.strikes}/${MAX_STRIKES}`:' — recorded'));
   save();
@@ -650,34 +440,18 @@ function setLock(reason,on,msg){
   if(on)locks[reason]=msg;else delete locks[reason];
   const ks=Object.keys(locks);
   if(!ks.length||phase!=='exam'){$('lock').classList.remove('on');return}
-  const r=ks.includes('cam')?'cam':ks.includes('fs')?'fs':ks[0];
-  const M={cam:['📷','Camera disconnected','Reconnect camera'],fs:['⛶','Fullscreen required','Return to fullscreen'],away:['⚠','You left the exam window','I understand, continue']};
+  const r=ks.includes('fs')?'fs':ks[0];
+  const M={fs:['⛶','Fullscreen required','Return to fullscreen'],away:['⚠','You left the exam window','I understand, continue']};
   $('licon').textContent=M[r][0];$('ltitle').textContent=M[r][1];$('lbtn').textContent=M[r][2];
   $('lmsg').textContent=locks[r];$('lock').classList.add('on');
 }
 async function unlock(){
-  if(locks.cam){await reconnectCam();return}
   if(locks.fs){await goFull();if(document.fullscreenElement||!fsSupported())setLock('fs',false);return}
   setLock('away',false);
 }
 function fsSupported(){return !!(document.documentElement.requestFullscreen&&document.fullscreenEnabled!==false)}
 // never wait on fullscreen for more than 1.5s: some browsers never settle the promise
 async function goFull(){try{if(fsSupported()&&!document.fullscreenElement)await Promise.race([document.documentElement.requestFullscreen(),new Promise(r=>setTimeout(r,1500))])}catch(e){}}
-function camLost(){
-  if(phase!=='exam'||locks.cam)return;
-  violation('cam','Camera turned off or disconnected','major');
-  setLock('cam',true,'Your camera stopped. The exam is paused until it is back on. The timer keeps running.');
-}
-async function reconnectCam(){
-  try{
-    if(stream)stream.getTracks().forEach(t=>t.stop());
-    stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:true});
-    $('pvid').srcObject=stream;stream.getVideoTracks()[0].onended=()=>camLost();
-    if(audioCtx){const src=audioCtx.createMediaStreamSource(stream);src.connect(analyser)}
-    setLock('cam',false);
-  }catch(e){$('lmsg').textContent='Camera still blocked. Allow camera access in the address bar and try again.'}
-}
-
 /* ================= EXAM EVENTS ================= */
 function goneAway(){
   if(phase!=='exam'||away)return;away=true;
@@ -707,7 +481,7 @@ window.addEventListener('beforeunload',e=>{if(phase==='exam'){save();e.preventDe
 
 /* ================= EXAM FLOW ================= */
 async function beginExam(){
-  if(beginExam.busy)return;beginExam.busy=true;$('btnStart').disabled=true;
+  if(beginExam.busy)return;beginExam.busy=true;$('btnToCheck').disabled=true;
   await goFull();
   const resumed=!S.fresh;
   if(S.fresh){
@@ -715,7 +489,7 @@ async function beginExam(){
        ans:new Array(N).fill(-1),start:Date.now(),deadline:Date.now()+DURATION*1000,fast:0,strikes:0,counts:newCounts(),log:[],terminated:false,submitted:false};
   }
   phase='exam';document.body.classList.add('exam-on');
-  show('se');if(USE_CAMERA)$('pcam').style.display='block';
+  show('se');
   $('hname').textContent=S.name;$('strkCnt').textContent=S.strikes;
   cQ=0;buildGrid();renderQ();updateAnsCnt();startTimer();save();
   if(resumed)violation('reload','Page was reloaded / exam resumed','major');
@@ -771,13 +545,11 @@ function closeModal(){$('submitModal').classList.remove('open')}
 
 function submitExam(terminated){
   if(phase==='done')return;
-  phase='done';clearInterval(timerIv);clearInterval(monIv);
+  phase='done';clearInterval(timerIv);
   closeModal();locks={};$('lock').classList.remove('on');
   S.end=Math.min(Date.now(),S.deadline||Date.now());S.terminated=!!(terminated||S.terminated);S.submitted=true;
   clearSave();
-  if(stream)stream.getTracks().forEach(t=>t.stop());
-  try{if(audioCtx)audioCtx.close()}catch(e){}
-  $('pcam').style.display='none';document.body.classList.remove('exam-on');
+  document.body.classList.remove('exam-on');
   try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   show('sr');buildResults();
 }
@@ -802,11 +574,11 @@ function buildResults(){
   const integ=Math.max(0,100-pen),verdict=integ>=85?'Clean session':integ>=60?'Some concerns: review recommended':'Suspicious: manual review required';
   const ic=integ>=85?'var(--green)':integ>=60?'var(--yellow)':'var(--red)';
   $('iscore').textContent=integ;$('iscore').style.color=ic;$('iverdict').textContent=verdict;$('iverdict').style.color=ic;
-  $('pgrid').innerHTML=Object.keys(LBL).filter(k=>USE_CAMERA||!CAM_KEYS.includes(k)).map(k=>`<div class="bst"><div class="bsv" style="color:${counts[k]?'var(--red)':'var(--green)'}">${counts[k]||0}</div><div class="bsl">${LBL[k]}</div></div>`).join('');
+  $('pgrid').innerHTML=Object.keys(LBL).map(k=>`<div class="bst"><div class="bsv" style="color:${counts[k]?'var(--red)':'var(--green)'}">${counts[k]||0}</div><div class="bsl">${LBL[k]}</div></div>`).join('');
   const major=log.filter(e=>e.sev==='major').length;
   $('bcmt').textContent=!log.length?`${S.name} completed the exam with no proctoring events recorded.`
-    :`${log.length} event${log.length>1?'s':''} recorded, ${major} of them major.`+(S.terminated?' The exam was submitted automatically after reaching the warning limit.':'')+(USE_CAMERA?' Snapshots below were taken at the moment of each event.':'');
-  $('vlog').innerHTML=log.map((e,i)=>`<div class="vrow">${!USE_CAMERA?'':imgs[i]?`<img src="${imgs[i]}" alt="">`:'<div class="noimg"></div>'}<div><div class="vt">${fmt(e.t)} into exam · ${e.sev==='major'?'Major':'Minor'}</div><div class="vl ${e.sev==='major'?'sev-major':''}">${e.label.replace(/[<>&]/g,'')}</div></div></div>`).join('');
+    :`${log.length} event${log.length>1?'s':''} recorded, ${major} of them major.`+(S.terminated?' The exam was submitted automatically after reaching the warning limit.':'');
+  $('vlog').innerHTML=log.map(e=>`<div class="vrow"><div><div class="vt">${fmt(e.t)} into exam · ${e.sev==='major'?'Major':'Minor'}</div><div class="vl ${e.sev==='major'?'sev-major':''}">${e.label.replace(/[<>&]/g,'')}</div></div></div>`).join('');
 
   $('btime').textContent=tt;$('bfast').textContent=S.fast||0;$('bskip').textContent=skipped;$('bstrk').textContent=S.strikes||0;
 
@@ -824,7 +596,7 @@ function buildResults(){
     sections:{'Marketing Foundations':f('Marketing Foundations'),'Digital Marketing Foundations':f('Digital Marketing Foundations'),'Search Engine Optimization':f('Search Engine Optimization'),'Content & Social Media Marketing':f('Content & Social Media Marketing'),'Applied Knowledge (Interview)':f('Applied Knowledge (Interview)')},
     timeTaken:tt,tabSwitches:counts.tab||0,fastAnswers:S.fast||0,skipped,
     exam:EXAM_LABEL,integrityScore:integ,integrityVerdict:verdict,majorWarnings:S.strikes||0,autoSubmitted:!!S.terminated,
-    fullscreenExits:counts.fs||0,lookedAway:counts.away||0,noFace:counts.noface||0,multipleFaces:counts.multi||0,noise:counts.noise||0,blockedShortcuts:counts.keys||0,cameraLost:counts.cam||0,reloads:counts.reload||0,
+    fullscreenExits:counts.fs||0,blockedShortcuts:counts.keys||0,reloads:counts.reload||0,
     violationLog:log.map(e=>fmt(e.t)+' '+e.label).join(' | ')
   });
 }
