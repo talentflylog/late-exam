@@ -231,28 +231,29 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
     </div>
     <div><span class="abadge">Digital Marketing Exam</span><span class="pbadge">● Proctored</span></div>
     <h1>Digital Marketing<br>Proficiency Test</h1>
-    <p class="wsub">Late-comer session · same syllabus, new questions · camera monitored</p>
+    <p class="wsub">Late-comer session · same syllabus, new questions · <span class="camonly">camera </span>monitored</p>
     <div class="srow">
       <div class="sbox"><div class="snum">50</div><div class="slbl">Questions</div></div>
       <div class="sbox"><div class="snum">60</div><div class="slbl">Minutes</div></div>
       <div class="sbox"><div class="snum">5</div><div class="slbl">Sections</div></div>
     </div>
     <ul class="rlist">
-      <li>Your <b>camera and microphone</b> stay on for the whole exam</li>
-      <li>AI monitoring checks for <b>no face, extra faces, and looking away</b> from the screen</li>
+      <li class="camonly">Your <b>camera and microphone</b> stay on for the whole exam</li>
+      <li class="camonly">AI monitoring checks for <b>no face, extra faces, and looking away</b> from the screen</li>
       <li>The exam runs in <b>fullscreen</b>. Leaving fullscreen is recorded</li>
       <li><b>Tab or window switches</b>, copy/paste and shortcuts are blocked and recorded</li>
-      <li>Talking or noise around you is recorded</li>
+      <li class="camonly">Talking or noise around you is recorded</li>
       <li><b id="strikeRule">5</b> major violations and the exam <b>submits automatically</b></li>
       <li>Refreshing the page does not reset the timer and is recorded</li>
-      <li>Sit in a well-lit room, alone, facing the screen</li>
+      <li class="camonly">Sit in a well-lit room, alone, facing the screen</li>
+      <li class="nocam">Stay on this page until you submit. <b>Every action is logged</b> in your report</li>
     </ul>
     <div class="resume" id="resumeBox"></div>
     <div class="ninput">
       <label for="sname">Your Full Name</label>
       <input type="text" id="sname" placeholder="Enter your name..." autocomplete="off">
     </div>
-    <label class="agree"><input type="checkbox" id="agree"> I agree to be monitored by camera and microphone during this exam. Video is analysed on this device only. No video or audio is uploaded.</label>
+    <label class="agree"><input type="checkbox" id="agree"> <span class="camonly">I agree to be monitored by camera and microphone during this exam. Video is analysed on this device only. No video or audio is uploaded.</span><span class="nocam">I agree to the exam rules and understand that tab switches, leaving fullscreen and shortcuts are recorded.</span></label>
     <button class="btn-p" id="btnToCheck" onclick="toCheck()">Continue to System Check →</button>
   </div>
 </div>
@@ -373,6 +374,7 @@ h2{font-size:22px;font-weight:800;margin-bottom:6px}
 <script>
 /* ================= CONFIG ================= */
 const EXAM_LABEL='Late Comers (Proctored)';
+const USE_CAMERA=false;        // false = no camera/mic: keep tab, fullscreen, shortcut and reload monitoring only
 const DURATION=3600;            // seconds
 const MAX_STRIKES=5;            // major violations before auto-submit
 const SHEETS_URL='https://script.google.com/macros/s/AKfycbw6PRn3MmgYXCIME1dM690sLVKxxTk4Hmfbkd96KQexVszX3KnsD313Dx7PQn0Yx1SO/exec';   // separate Google Sheet for the late exam (see apps-script.gs)
@@ -383,6 +385,7 @@ const MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/fac
 const T={yaw:.17,pitchDown:.11,pitchUp:.13,gazeH:.42,gazeDown:.40,gazeUp:.45,awayMs:2500,nofaceMs:3000,multiMs:1500,noiseMs:1500};
 // integrity score penalties per event
 const W={tab:10,fs:8,multi:15,noface:5,away:3,noise:3,keys:2,cam:15,reload:10};
+const CAM_KEYS=['away','noface','multi','noise','cam'];
 const LBL={tab:'Tab / window switches',fs:'Fullscreen exits',away:'Looked away',noface:'No face visible',multi:'Multiple faces',noise:'Voice / noise',keys:'Blocked shortcuts',cam:'Camera lost',reload:'Page reloads'};
 
 /* ================= QUESTIONS (same syllabus, new set) ================= */
@@ -462,6 +465,8 @@ function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padS
 function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
 
 /* ================= WELCOME ================= */
+document.querySelectorAll(USE_CAMERA?'.nocam':'.camonly').forEach(e=>e.style.display='none');
+if(!USE_CAMERA)$('btnToCheck').textContent='Start Exam in Fullscreen →';
 $('strikeRule').textContent=MAX_STRIKES;$('strkMax').textContent=MAX_STRIKES;
 (function checkResume(){
   let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){}
@@ -470,9 +475,9 @@ $('strikeRule').textContent=MAX_STRIKES;$('strkMax').textContent=MAX_STRIKES;
     $('sname').value=S.name;$('sname').disabled=true;
     const box=$('resumeBox');box.style.display='block';
     box.textContent=Date.now()<S.deadline
-      ?`Your exam was interrupted. The timer kept running (${fmt((S.deadline-Date.now())/1000)} left). Reloading is recorded as a violation. Pass the system check again to continue.`
+      ?`Your exam was interrupted. The timer kept running (${fmt((S.deadline-Date.now())/1000)} left). Reloading is recorded as a violation.`+(USE_CAMERA?' Pass the system check again to continue.':'')
       :`Your exam was interrupted and the time is over. Continue to submit your saved answers.`;
-    $('btnToCheck').textContent=Date.now()<S.deadline?'Resume: System Check →':'Submit Saved Answers →';
+    $('btnToCheck').textContent=Date.now()<S.deadline?(USE_CAMERA?'Resume: System Check →':'Resume Exam →'):'Submit Saved Answers →';
   }
 })();
 
@@ -480,8 +485,9 @@ function toCheck(){
   if(S&&!S.submitted&&Date.now()>=S.deadline){finishFromSaved();return}
   const inp=$('sname'),nm=inp.value.trim();
   if(!nm){inp.style.borderColor='var(--red)';inp.placeholder='Please enter your name!';inp.focus();return}
-  if(!$('agree').checked){showAlert('Please agree to camera and microphone monitoring to continue.');return}
+  if(!$('agree').checked){showAlert(USE_CAMERA?'Please agree to camera and microphone monitoring to continue.':'Please agree to the exam rules to continue.');return}
   if(!S||S.submitted)S={name:nm,fresh:true};
+  if(!USE_CAMERA){beginExam();return}
   phase='check';show('sc');
   if(!window.isSecureContext)setErr('This page must be opened over https:// for the camera to work.');
   loadModel();
@@ -709,7 +715,7 @@ async function beginExam(){
        ans:new Array(N).fill(-1),start:Date.now(),deadline:Date.now()+DURATION*1000,fast:0,strikes:0,counts:newCounts(),log:[],terminated:false,submitted:false};
   }
   phase='exam';document.body.classList.add('exam-on');
-  show('se');$('pcam').style.display='block';
+  show('se');if(USE_CAMERA)$('pcam').style.display='block';
   $('hname').textContent=S.name;$('strkCnt').textContent=S.strikes;
   cQ=0;buildGrid();renderQ();updateAnsCnt();startTimer();save();
   if(resumed)violation('reload','Page was reloaded / exam resumed','major');
@@ -796,11 +802,11 @@ function buildResults(){
   const integ=Math.max(0,100-pen),verdict=integ>=85?'Clean session':integ>=60?'Some concerns: review recommended':'Suspicious: manual review required';
   const ic=integ>=85?'var(--green)':integ>=60?'var(--yellow)':'var(--red)';
   $('iscore').textContent=integ;$('iscore').style.color=ic;$('iverdict').textContent=verdict;$('iverdict').style.color=ic;
-  $('pgrid').innerHTML=Object.keys(LBL).map(k=>`<div class="bst"><div class="bsv" style="color:${counts[k]?'var(--red)':'var(--green)'}">${counts[k]||0}</div><div class="bsl">${LBL[k]}</div></div>`).join('');
+  $('pgrid').innerHTML=Object.keys(LBL).filter(k=>USE_CAMERA||!CAM_KEYS.includes(k)).map(k=>`<div class="bst"><div class="bsv" style="color:${counts[k]?'var(--red)':'var(--green)'}">${counts[k]||0}</div><div class="bsl">${LBL[k]}</div></div>`).join('');
   const major=log.filter(e=>e.sev==='major').length;
   $('bcmt').textContent=!log.length?`${S.name} completed the exam with no proctoring events recorded.`
-    :`${log.length} event${log.length>1?'s':''} recorded, ${major} of them major.`+(S.terminated?' The exam was submitted automatically after reaching the warning limit.':'')+' Snapshots below were taken at the moment of each event.';
-  $('vlog').innerHTML=log.map((e,i)=>`<div class="vrow">${imgs[i]?`<img src="${imgs[i]}" alt="">`:'<div class="noimg"></div>'}<div><div class="vt">${fmt(e.t)} into exam · ${e.sev==='major'?'Major':'Minor'}</div><div class="vl ${e.sev==='major'?'sev-major':''}">${e.label.replace(/[<>&]/g,'')}</div></div></div>`).join('');
+    :`${log.length} event${log.length>1?'s':''} recorded, ${major} of them major.`+(S.terminated?' The exam was submitted automatically after reaching the warning limit.':'')+(USE_CAMERA?' Snapshots below were taken at the moment of each event.':'');
+  $('vlog').innerHTML=log.map((e,i)=>`<div class="vrow">${!USE_CAMERA?'':imgs[i]?`<img src="${imgs[i]}" alt="">`:'<div class="noimg"></div>'}<div><div class="vt">${fmt(e.t)} into exam · ${e.sev==='major'?'Major':'Minor'}</div><div class="vl ${e.sev==='major'?'sev-major':''}">${e.label.replace(/[<>&]/g,'')}</div></div></div>`).join('');
 
   $('btime').textContent=tt;$('bfast').textContent=S.fast||0;$('bskip').textContent=skipped;$('bstrk').textContent=S.strikes||0;
 
